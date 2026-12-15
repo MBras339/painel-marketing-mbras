@@ -275,7 +275,12 @@ html[data-tema="escuro"]{color-scheme:dark;--ink:#e8edf4;--mut:#98a6ba;--line:#2
 .agentes .btn:disabled{opacity:.4;cursor:default}
 
 /* projetos: foto, bairro e ficha do imóvel */
-[data-list="projetos"]{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:40px 24px}
+[data-list="projetos"]{display:flex;flex-direction:column;gap:56px}
+.grupo{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:40px 24px}
+.bloco{display:flex;flex-direction:column;gap:32px}
+.secao{display:flex;flex-direction:column;gap:4px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.secao small{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.secao h2{font-size:26px}
 [data-list="projetos"]>.hint{grid-column:1/-1}
 .projeto{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}
 .projeto .item{border:0;padding:0;gap:6px;background:none!important;justify-content:flex-start;cursor:pointer}
@@ -296,3 +301,23 @@ html[data-tema="escuro"]{color-scheme:dark;--ink:#e8edf4;--mut:#98a6ba;--line:#2
 .material .foto,.material .semfoto{aspect-ratio:4/3;max-height:none;margin:0}
 .material .item{border:0;padding:0;background:none!important}
 .material>a:last-child{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase}
+
+/* galeria de fotos do projeto */
+.projeto .editar{min-height:30px;padding:0;border:0;background:none;color:var(--ink);font-size:9.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px}
+dialog.galeria{width:min(1100px,96vw);max-height:94vh;padding:20px;display:flex;flex-direction:column;gap:14px}
+dialog.galeria[open]{display:flex}
+.galeria .topo{display:flex;align-items:center;gap:16px}
+.galeria .topo h2{flex:1;font-size:20px}
+.galeria .conta{font-size:11px;letter-spacing:.16em;color:var(--mut)}
+.galeria .palco{position:relative;height:min(62vh,640px);background:var(--bg);display:flex;align-items:center;justify-content:center}
+.galeria .grande{width:100%;height:100%}
+.galeria .grande .foto{width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:contain;margin:0;border-radius:0;background:none}
+.galeria .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border:0;background:#011e38b3;color:#fff;font-size:30px;line-height:1;z-index:1}
+.galeria .ant{left:0}.galeria .prox{right:0}
+.galeria .tira{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.galeria .mini{flex:none;width:96px;height:68px;padding:0;border:2px solid transparent;background:none;opacity:.6}
+.galeria .mini.on{border-color:var(--navy);opacity:1}
+.galeria .mini .foto{width:100%;height:100%;max-height:none;aspect-ratio:auto;margin:0;object-fit:cover}
+[data-tema="escuro"] .galeria .mini.on{border-color:#e8edf4}
+[data-tema="escuro"] .galeria .palco{background:#0a1421}
+@media(max-width:760px){dialog.galeria{padding:12px}.galeria .palco{height:46vh}}

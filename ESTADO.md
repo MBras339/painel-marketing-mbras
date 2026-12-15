@@ -48,3 +48,13 @@ A chave `sb_publishable_...` no `app.js` é pública por natureza. Nunca colocar
 4. Uma pessoa por área de cada vez.
 5. Antes da ligação Vercel e GitHub: combinar antes de publicar, porque cada publicação substitui o site inteiro.
 6. Mudança no banco vale na hora para o site no ar. Avisar o outro antes.
+
+## Atualização de 15/12 (tarde)
+- **Projetos**: agora organizados nas mesmas seções da home do site — Seleção exclusiva, Imóveis comerciais, Arquitetura & Design, Em destaque (campo `secao`).
+- **Galeria**: cada imóvel tem todas as fotos do site (coluna `galeria`, bucket privado `cards`), com visualizador ao clicar em "Ver as N fotos".
+- **Imóveis comerciais**: MB18576, MB12452 e MB12776 cadastrados com ficha e galeria.
+- **Arquitetura & Design**: os 5 empreendimentos com bairro, arquiteto e destaques conforme o carrossel da home. Faltam fotos extras e ficha (preço, área) — o site não tem.
+- **OKRs**: 5 objetivos e 14 resultados-chave de exemplo cadastrados (progresso 0%).
+- Função nova: `supabase/functions/galeria-projetos` (importa as fotos de um imóvel pelo código MB).
+- Migrações novas: `projetos_galeria` (galeria text[]) e `projetos_secao` (secao text).
+- Pendências: completar os 5 empreendimentos (links/pasta do Drive), aba Agentes no site oficial, liberar e-mails da equipe, desativar cadastro aberto no Supabase.

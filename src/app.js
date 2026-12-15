@@ -1,12 +1,13 @@
 (()=>{
 const URL_='https://nhkkvzpitmsllwefhomp.supabase.co',KEY='sb_publishable_ZAb-CZuf9iT8pFJmIgrLOw_s3b-inAC';
 const PERFIS=['MBRAS','ACADEMY','IBVI','MBRAS CONVERSA'],ETAPAS=['Em redação','Em aprovação','Ajustes','Aprovado','Reprovado','Postado'],STATUS=['A planejar','Em andamento','Concluído'];
+const SECOES=['Seleção exclusiva','Imóveis comerciais','Arquitetura & Design','Em destaque'],SUB={'Seleção exclusiva':'Propriedades excepcionais','Imóveis comerciais':'Espaços corporativos','Arquitetura & Design':'Curadoria exclusiva','Em destaque':'Curadoria especial'};
 const T={
 publicacoes:['publicação',[['titulo','Título','text',1],['imagem','Card (PNG, JPG ou WEBP, até 10 MB)','file'],['perfil','Perfil',PERFIS],['data_publicacao','Data de publicação','date'],['urgencia','Urgência',['Normal','Atenção','Urgente']],['notas','Legenda','area'],['ajuste','Ajuste ou motivo da reprovação','area'],['etapa','Situação',ETAPAS]]],
 objetivos:['objetivo',[['titulo','Título do objetivo','text',1],['descricao','Descrição (do que se trata)','area']]],
 resultados_chave:['resultado-chave',[['titulo','Resultado-chave','text',1],['objetivo_id','Objetivo','obj',1],['progresso','Progresso (%)','number',1]]],
 sprint_itens:['item de sprint',[['titulo','Título','text',1],['status','Status',STATUS]]],
-projetos:['projeto',[['nome','Nome','text',1],['imagem','Foto (PNG, JPG ou WEBP, até 10 MB)','file'],['codigo','Código (ex.: MB19655)','text'],['bairro','Bairro','text'],['tipo','Tipo (casa, apartamento, cobertura, lançamento)','text'],['area','Área (m²)','number'],['suites','Suítes','number'],['vagas','Vagas','number'],['preco','Preço (R$)','number'],['link','Link da página (https://)','url'],['descricao','Descrição','area']]],
+projetos:['projeto',[['nome','Nome','text',1],['secao','Seção do painel',SECOES],['imagem','Foto (PNG, JPG ou WEBP, até 10 MB)','file'],['codigo','Código (ex.: MB19655)','text'],['bairro','Bairro','text'],['tipo','Tipo (casa, apartamento, cobertura, lançamento)','text'],['area','Área (m²)','number'],['suites','Suítes','number'],['vagas','Vagas','number'],['preco','Preço (R$)','number'],['link','Link da página (https://)','url'],['descricao','Descrição','area']]],
 materiais:['material',[['titulo','Título','text',1],['link','Link (https://)','url']]],
 noticias:['notícia',[['titulo','Título','text',1],['imagem','Foto de capa (PNG, JPG ou WEBP, até 10 MB)','file'],['fonte','Fonte e data','text'],['link','Link (https://)','url']]]};
 const D={};for(const t in T)D[t]=[];
@@ -84,6 +85,15 @@ if(etapa==='Postado'&&p.etapa!=='Aprovado')return toast('Só um card aprovado po
 try{await api('publicacoes?id=eq.'+p.id+'&etapa=eq.'+encodeURIComponent(p.etapa),{method:'PATCH',body:JSON.stringify(etapa==='Em redação'||etapa==='Em aprovação'?{etapa,ajuste:null}:{etapa})});toast('Card movido para '+etapa+'.')}
 catch(e){toast(e.message)}
 await load()}
+function galeria(r){
+const g=r.galeria,d=el('dialog','galeria'),topo=el('div','topo'),grande=el('div','grande'),tira=el('div','tira'),conta=el('span','conta');let i=0;
+const ir=n=>{i=(n+g.length)%g.length;grande.replaceChildren(foto(g[i]));conta.textContent=(i+1)+' / '+g.length;[...tira.children].forEach((c,k)=>c.classList.toggle('on',k===i));tira.children[i].scrollIntoView({block:'nearest',inline:'center'})};
+const bt=(txt,cls,fn,rot)=>{const b=el('button',cls,txt);b.type='button';b.onclick=fn;if(rot)b.setAttribute('aria-label',rot);return b};
+topo.append(el('h2',0,r.nome),conta,bt('Fechar','btn ghost',()=>d.close()));
+g.forEach((p,k)=>tira.append((()=>{const b=bt('','mini',()=>ir(k),'Foto '+(k+1));b.append(foto(p));return b})()));
+const area=el('div','palco');area.append(bt('‹','nav ant',()=>ir(i-1),'Foto anterior'),grande,bt('›','nav prox',()=>ir(i+1),'Próxima foto'));
+d.append(topo,area,tira);d.onkeydown=e=>{if(e.key==='ArrowLeft')ir(i-1);if(e.key==='ArrowRight')ir(i+1)};d.onclose=()=>d.remove();
+document.body.append(d);d.showModal();ir(0)}
 function draw(){
 $$('[data-auth]').forEach(b=>b.textContent=S?'Sair':'Entrar');
 if(!S)for(const t in D)D[t]=[];
@@ -98,10 +108,11 @@ fill(box,l.map(r=>{
 if(t==='resultados_chave'){const o=D.objetivos.find(o=>o.id===r.objetivo_id);return item(t,r,r.titulo,r.progresso+'% · '+(o?o.titulo:''))}
 if(t==='projetos'){const w=el('article','projeto'),ok=/^https?:\/\//i.test(r.link||''),b=el('button','item');b.type='button';b.onclick=()=>open_(t,r);
 const n=x=>x==null?null:Number(x).toLocaleString('pt-BR'),med=[r.area!=null?n(r.area)+' m²':null,r.suites!=null?r.suites+(r.suites==1?' suíte':' suítes'):null,r.vagas!=null?r.vagas+(r.vagas==1?' vaga':' vagas'):null].filter(Boolean).join(' · ');
-b.append(r.imagem?foto(r.imagem):el('span','semfoto','Sem foto'),el('strong',0,r.nome));
+const capa=r.imagem||(r.galeria&&r.galeria[0]);b.append(capa?foto(capa):el('span','semfoto','Sem foto'),el('strong',0,r.nome));
 const loc=[r.bairro,r.tipo].filter(Boolean).join(' · ');if(loc)b.append(el('span','loc',loc));if(med)b.append(el('span','med',med));
 if(r.preco!=null)b.append(el('span','preco','R$ '+n(r.preco)));if(r.codigo)b.append(el('span','cod',r.codigo));
 if(r.descricao)b.append(el('span','desc',r.descricao));w.append(b);
+if(r.galeria&&r.galeria.length){const g=el('button','editar','Ver as '+r.galeria.length+' fotos');g.type='button';g.onclick=()=>galeria(r);w.append(g)}
 if(ok){const a=el('a',0,'Ver no site');a.href=r.link;a.target='_blank';a.rel='noopener noreferrer';w.append(a)}return w}
 if(t==='noticias'){const w=el('article','noticia'),capa=r.imagem?foto(r.imagem):el('span','semfoto','Sem foto de capa'),ok=/^https?:\/\//i.test(r.link||'');
 const b=ok?el('a','item'):item(t,r,r.titulo,r.fonte);
@@ -111,7 +122,9 @@ if(t==='materiais'){const ok=/^https?:\/\//i.test(r.link||''),pv=r.previas&&r.pr
 if(pv){const c=ok?el('a','capa'):el('span','capa');if(ok){c.href=r.link;c.target='_blank';c.rel='noopener noreferrer'}c.append(foto(pv));w.append(c)}
 w.append(item(t,r,r.titulo,pv&&r.total_arquivos?r.total_arquivos+' arquivos na pasta':undefined));
 if(ok){const a=el('a',0,pv?'Abrir pasta':'Abrir link');a.href=r.link;a.target='_blank';a.rel='noopener noreferrer';w.append(a)}return w}
-return item(t,r,r.titulo,t==='objetivos'?r.descricao:undefined)}),'Nada cadastrado ainda.')});
+return item(t,r,r.titulo,t==='objetivos'?r.descricao:undefined)}),'Nada cadastrado ainda.')
+if(t==='projetos'&&box.querySelector('.projeto')){const ps=[...box.querySelectorAll('.projeto')],f=document.createDocumentFragment();SECOES.concat([null]).forEach(n=>{const g=ps.filter((_,i)=>n?l[i].secao===n:!SECOES.includes(l[i].secao));if(!g.length)return;const h=el('div','secao');h.append(el('small',0,n?SUB[n]:'Outros'),el('h2',0,n||'Outros'));const gr=el('div','grupo');gr.append(...g);const bl=el('section','bloco');bl.append(h,gr);f.append(bl)});box.replaceChildren(f)}
+});
 const hoje=new Date(),seg=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()-(hoje.getDay()+6)%7);
 const vao=pubs.filter(p=>p.etapa!=='Reprovado');
 const post=p=>{const b=item('publicacoes',p,p.titulo,p.perfil+' · '+p.etapa);b.dataset.e=p.etapa;b.dataset.u=p.etapa==='Postado'?'Postado':p.urgencia||'Normal';b.title='Urgência: '+(p.urgencia||'Normal');return b};
