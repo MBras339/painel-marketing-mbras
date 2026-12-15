@@ -321,3 +321,28 @@ dialog.galeria[open]{display:flex}
 [data-tema="escuro"] .galeria .mini.on{border-color:#e8edf4}
 [data-tema="escuro"] .galeria .palco{background:#0a1421}
 @media(max-width:760px){dialog.galeria{padding:12px}.galeria .palco{height:46vh}}
+
+/* sprints por mês */
+.meses{display:flex;flex-direction:column}
+.mes{border-top:1px solid var(--line)}
+.mes:last-child{border-bottom:1px solid var(--line)}
+.mes-btn{display:grid;grid-template-columns:minmax(120px,200px) 1fr minmax(80px,180px) 24px;align-items:center;gap:20px;width:100%;min-height:64px;padding:0 4px;border:0;background:none;color:var(--ink);text-align:left}
+.mes-btn:hover strong{text-decoration:underline;text-underline-offset:4px}
+.mes-btn strong{font-size:18px;font-weight:300}
+.mes-info{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.barra{display:block;height:2px;background:var(--line)}
+.barra i{display:block;height:100%;background:var(--gold)}
+.seta{font-size:22px;font-weight:300;text-align:center;transition:transform .15s}
+.mes.aberto .seta{transform:rotate(90deg)}
+.entregas{display:flex;flex-direction:column;gap:0;padding:0 4px 20px}
+.entregas .item{flex-direction:row;justify-content:space-between;align-items:center;gap:16px;min-height:48px;padding:12px 0;border:0;border-top:1px solid var(--line);background:none}
+.entregas .item:first-child{border-top:0}
+.entregas .item:hover{border-color:var(--line)}
+.entregas .item strong{font-size:13px;font-weight:400}
+.entregas .item span{flex:none;font-size:9px;letter-spacing:.16em;text-transform:uppercase;padding:3px 8px;border-left:3px solid #98a2b3}
+.entregas .item[data-s="Em andamento"] span{border-color:#e8a317}
+.entregas .item[data-s="Concluído"] span{border-color:#12875a}
+.entregas .item[data-s="Concluído"] strong{color:var(--mut);text-decoration:line-through}
+[data-tema="escuro"] .mes-btn{color:#e8edf4}
+[data-tema="escuro"] .entregas .item{background:none}
+@media(max-width:760px){.mes-btn{grid-template-columns:1fr 24px;gap:6px 12px;padding:12px 4px}.mes-btn .mes-info{grid-column:1}.mes-btn .barra{grid-column:1/-1;order:5}.mes-btn .seta{grid-row:1;grid-column:2}}

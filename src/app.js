@@ -6,11 +6,13 @@ const T={
 publicacoes:['publicação',[['titulo','Título','text',1],['imagem','Card (PNG, JPG ou WEBP, até 10 MB)','file'],['perfil','Perfil',PERFIS],['data_publicacao','Data de publicação','date'],['urgencia','Urgência',['Normal','Atenção','Urgente']],['notas','Legenda','area'],['ajuste','Ajuste ou motivo da reprovação','area'],['etapa','Situação',ETAPAS]]],
 objetivos:['objetivo',[['titulo','Título do objetivo','text',1],['descricao','Descrição (do que se trata)','area']]],
 resultados_chave:['resultado-chave',[['titulo','Resultado-chave','text',1],['objetivo_id','Objetivo','obj',1],['progresso','Progresso (%)','number',1]]],
-sprint_itens:['item de sprint',[['titulo','Título','text',1],['status','Status',STATUS]]],
+sprint_itens:['entrega da sprint',[['titulo','Entrega','text',1],['mes','Mês da sprint','month',1],['status','Status',STATUS]]],
 projetos:['projeto',[['nome','Nome','text',1],['secao','Seção do painel',SECOES],['imagem','Foto (PNG, JPG ou WEBP, até 10 MB)','file'],['codigo','Código (ex.: MB19655)','text'],['bairro','Bairro','text'],['tipo','Tipo (casa, apartamento, cobertura, lançamento)','text'],['area','Área (m²)','number'],['suites','Suítes','number'],['vagas','Vagas','number'],['preco','Preço (R$)','number'],['link','Link da página (https://)','url'],['descricao','Descrição','area']]],
 materiais:['material',[['titulo','Título','text',1],['link','Link (https://)','url']]],
 noticias:['notícia',[['titulo','Título','text',1],['imagem','Foto de capa (PNG, JPG ou WEBP, até 10 MB)','file'],['fonte','Fonte e data','text'],['link','Link (https://)','url']]]};
 const D={};for(const t in T)D[t]=[];
+const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],abertos=new Set();let mesesIniciados=false;
+{const q=document.querySelector('#sprints .board');if(q){const m=document.createElement('div');m.id='meses';m.className='meses';q.replaceWith(m)}}
 let S=null,perfil='Todos',cur=null,mes=new Date(new Date().getFullYear(),new Date().getMonth(),1);
 const ISO=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 try{S=JSON.parse(localStorage.getItem('sessao'))}catch(e){}
@@ -100,8 +102,13 @@ if(!S)for(const t in D)D[t]=[];
 const pubs=D.publicacoes.filter(p=>perfil==='Todos'||p.perfil===perfil);
 $$('[data-etapa]').forEach(c=>{const l=pubs.filter(p=>p.etapa===c.dataset.etapa);$('.count',c).textContent=l.length;
 fill($('.items',c),l.map(cartao),'Nenhum card aqui.')});
-$$('[data-status]').forEach(c=>{const l=D.sprint_itens.filter(p=>p.status===c.dataset.status);$('.count',c).textContent=l.length;
-fill($('.items',c),l.map(p=>item('sprint_itens',p,p.titulo)),'Nenhum item.')});
+const mb=$('#meses');if(mb){const gr={};D.sprint_itens.forEach(p=>{(gr[p.mes||'sem']=gr[p.mes||'sem']||[]).push(p)});const ks=Object.keys(gr).sort((a,b)=>a==='sem'?1:b==='sem'?-1:a.localeCompare(b));
+if(!mesesIniciados&&ks.length){mesesIniciados=true;const h=ISO(new Date()).slice(0,7),k=ks.find(k=>k!=='sem'&&k>=h&&gr[k].some(p=>p.status!=='Concluído'))||ks[0];abertos.add(k)}
+mb.replaceChildren(...(ks.length?ks.map(k=>{const l=gr[k],fe=l.filter(p=>p.status==='Concluído').length,ab=abertos.has(k),w=el('div','mes'+(ab?' aberto':'')),nome=k==='sem'?'Sem mês':MESES[+k.slice(5,7)-1]+' '+k.slice(0,4);
+const b=el('button','mes-btn');b.type='button';b.setAttribute('aria-expanded',ab);const pc=Math.round(fe/l.length*100),bar=el('span','barra'),fl=el('i');fl.style.width=pc+'%';bar.append(fl);
+b.append(el('strong',0,nome),el('span','mes-info',fe+' de '+l.length+' concluídas'),bar,el('span','seta','›'));
+b.onclick=()=>{abertos.has(k)?abertos.delete(k):abertos.add(k);draw()};w.append(b);
+if(ab){const c=el('div','entregas');l.forEach(p=>{const it=item('sprint_itens',p,p.titulo,p.status);it.dataset.s=p.status;c.append(it)});w.append(c)}return w}):[el('div','hint',S?'Nenhuma sprint cadastrada ainda.':'Entre para ver e salvar os dados.')]))}
 $$('[data-list]').forEach(box=>{const t=box.dataset.list;const l=D[t];
 const c=box.closest('.card'),n=c&&$('.count',c);if(n)n.textContent=l.length;
 fill(box,l.map(r=>{
@@ -154,7 +161,7 @@ else{i=el('input');i.type=tipo;if(tipo==='number'){i.min=0;i.step='any';if(k==='
 i.name=k;
 if(tipo==='file'){i.accept='image/png,image/jpeg,image/webp';i.name=k;i.required=modo==='card';if(row&&row.imagem)box.append(foto(row.imagem));l.firstChild.textContent=row&&row.imagem?(t==='noticias'||t==='projetos'?'Trocar a foto':'Trocar o card (volta para aprovação)'):rot;l.append(i);box.append(l);continue}
 i.required=!!req||(k==='data_publicacao'&&!!data);
-if(row)i.value=row[k]??'';else if(k==='data_publicacao'&&data)i.value=data;else if(k==='perfil'&&perfil!=='Todos')i.value=perfil;
+if(row)i.value=row[k]??'';else if(k==='data_publicacao'&&data)i.value=data;else if(k==='perfil'&&perfil!=='Todos')i.value=perfil;else if(k==='mes')i.value=ISO(new Date()).slice(0,7);
 l.append(i);box.append(l)}
 if(t==='resultados_chave'&&!D.objetivos.length)$('#erro').textContent=S?'Cadastre um objetivo primeiro.':'Entre para escolher o objetivo.';
 const com=modo==='Ajustes'||modo==='Reprovado';

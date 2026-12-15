@@ -58,3 +58,8 @@ A chave `sb_publishable_...` no `app.js` é pública por natureza. Nunca colocar
 - Função nova: `supabase/functions/galeria-projetos` (importa as fotos de um imóvel pelo código MB).
 - Migrações novas: `projetos_galeria` (galeria text[]) e `projetos_secao` (secao text).
 - Pendências: completar os 5 empreendimentos (links/pasta do Drive), aba Agentes no site oficial, liberar e-mails da equipe, desativar cadastro aberto no Supabase.
+
+## Atualização de 15/12 (noite)
+- **Sprints por mês**: cada mês é um botão que abre as entregas (coluna `mes` em `sprint_itens`, formato AAAA-MM). Barra de progresso por mês.
+- **Sprints 2027**: 12 meses com 5 entregas cada, todas "A planejar" (temas mensais são sugestão).
+- Migração nova: `sprint_itens_mes` (mes text).
