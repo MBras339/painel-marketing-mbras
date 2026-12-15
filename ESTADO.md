@@ -63,3 +63,8 @@ A chave `sb_publishable_...` no `app.js` é pública por natureza. Nunca colocar
 - **Sprints por mês**: cada mês é um botão que abre as entregas (coluna `mes` em `sprint_itens`, formato AAAA-MM). Barra de progresso por mês.
 - **Sprints 2027**: 12 meses com 5 entregas cada, todas "A planejar" (temas mensais são sugestão).
 - Migração nova: `sprint_itens_mes` (mes text).
+
+## Tela de Agentes do Gui (15/12, noite) — branch `agentes`, NÃO publicada
+- Juntada a partir do pacote `agentes-para-juntar` (Gui), sem substituir `app.js`, `index.html` ou `estilo.css`: arquivos novos `src/agentes.js`, `src/agentes.css`, `src/agentes-fotos.js` + 6 linhas de encaixe (`encaixe.patch`).
+- Testada com banco simulado: plano → aprovar → escrever textos → montar artes → abrir post → aprovar → recomeçar. Cards antigos ficaram intactos; Calendário, Sprints, Projetos, OKRs, Notícias e Redes sociais abrem normalmente.
+- Antes de publicar, decidir com o Gui: os botões criam cards de verdade na mesa da equipe (é simulação, sem IA); a foto do MB11506 tem marca d'água (usar a original); descrições de ACADEMY/MBRAS CONVERSA e cores provisórias.

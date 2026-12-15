@@ -147,7 +147,8 @@ const b=el('button','num');b.type='button';b.append(el('span','sem',d.toLocaleDa
 b.setAttribute('aria-label','Agendar postagem em '+br(iso));b.onclick=()=>open_('publicacoes',null,iso);
 c.append(b,...l.map(post));cel.push(c);if(dentro)n+=l.length}
 $('#grade').replaceChildren(...cel);
-$('#resumo').textContent=!S?'Entre para ver e salvar as postagens.':n?n+(n>1?' postagens neste mês':' postagem neste mês'):'Nenhuma postagem agendada neste mês.'}
+$('#resumo').textContent=!S?'Entre para ver e salvar as postagens.':n?n+(n>1?' postagens neste mês':' postagem neste mês'):'Nenhuma postagem agendada neste mês.';
+dispatchEvent(new Event('painel'))}
 function open_(t,row,data,modo){
 if(!S){$('#erroLogin').textContent='Entre com a sua conta para adicionar ou editar.';return $('#login').showModal()}
 cur={t,row};const f=$('#form'),box=$('#campos');f.reset();box.replaceChildren();
@@ -196,5 +197,6 @@ $$('[data-etapa]').forEach(col=>{
 col.ondragover=e=>{if(!arrastado)return;e.preventDefault();col.classList.add('alvo')};
 col.ondragleave=e=>{if(!col.contains(e.relatedTarget))col.classList.remove('alvo')};
 col.ondrop=e=>{e.preventDefault();col.classList.remove('alvo');const p=D.publicacoes.find(p=>p.id===arrastado);arrastado=null;mover(p,col.dataset.etapa)}});
+window.PAINEL={api,load,subir,apagar,el,toast,br,ISO,dados:D,logado:()=>!!S,open_,foto,aprovar};
 draw();load();
 })();

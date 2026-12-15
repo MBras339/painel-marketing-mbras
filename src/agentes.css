@@ -1,0 +1,52 @@
+/* agentes: foto de perfil ilustrada */
+.agente .quem{display:flex;align-items:center;gap:16px;align-self:stretch}
+.agente .icone{flex:none;display:flex;width:80px;height:80px;overflow:hidden;border-radius:50%!important}
+.agente .icone svg{width:80px;height:80px}
+.agente .quem{padding:0;border:0;background:none;color:inherit;text-align:left}
+.agente .quem:hover h3,.abrir:hover span span{text-decoration:underline;text-underline-offset:4px}
+.agente li{padding:0}
+.abrir{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:12px 0;border:0;background:none;color:inherit;font-size:13px;font-weight:400;line-height:1.5;text-align:left}
+.abrir small{display:block;margin-bottom:3px;font-size:11px;font-weight:400;color:var(--mut)}
+.abrir i{flex:none;font-style:normal;font-size:20px;font-weight:300;color:var(--gold);transition:transform .15s}
+.abrir:hover i{transform:translateX(3px)}
+/* ficha que explica o post ou o agente */
+.ficha{width:min(560px,92vw);max-height:88vh;overflow-y:auto;padding:28px}
+.ficha h2{margin:6px 0 22px;font-size:24px}
+.ficha .estado{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.ficha .icone{display:flex;width:96px;height:96px;margin-bottom:20px;overflow:hidden;border-radius:50%!important}
+.ficha .ag-bloco{display:flex;flex-direction:column;gap:7px;padding:16px 0;border-top:1px solid var(--line)}
+.ficha p{font-size:14px;font-weight:400;line-height:1.6;color:inherit}
+.ficha .legendaPost{white-space:pre-line}
+.ficha .aviso{font-size:12px;color:var(--mut);border-left:2px solid var(--gold);padding-left:10px}
+.ficha .acoes{margin-top:20px}
+.trilha{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:4px 0;padding:0;list-style:none}
+.trilha li{padding-top:8px;border-top:3px solid var(--line);font-size:11px;color:var(--mut)}
+.trilha .feito{border-color:#12875a}
+.trilha .agora{border-color:var(--gold);color:inherit;font-weight:600}
+@media(max-width:480px){.ficha{padding:22px 18px}.trilha li{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.abrir i{transition:none}}
+.ficha .foto{width:auto;max-width:100%;max-height:260px;margin:0;align-self:flex-start;object-fit:contain}
+.ficha a.btn{display:inline-flex;align-items:center;justify-content:center;color:#fff}
+[data-tema="escuro"] .ficha a.btn{color:#07101c}
+
+/* próximo passo */
+.passo{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px 28px;padding:20px 24px;background:#f3f5f8;border-left:3px solid var(--gold)}
+.passo div{display:flex;flex-direction:column;gap:4px;flex:1 1 320px}
+.passo small{font-size:11px;color:var(--mut)}
+.passo strong{font-size:17px;font-weight:400;line-height:1.4}
+.passo span{font-size:12px;color:var(--mut)}
+[data-tema="escuro"] .passo{background:#0d1a2b}
+.agente .filters{align-self:stretch}
+.agente .estado{color:#84683f}
+[data-tema="escuro"] .agente .estado,[data-tema="escuro"] .ficha .estado{color:#c9a877}
+.ficha .falta{padding-left:10px;border-left:2px solid #e56a1c}
+/* imagens do post, uma ao lado da outra */
+.faixa{--w:256px;position:relative;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 calc(50% - var(--w)/2);background:var(--bg)}
+.faixa.alta{--w:214px}
+.ficha .faixa .foto{flex:none;width:var(--w);max-width:none;max-height:none;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:center}
+.ficha .faixa.alta .foto{aspect-ratio:9/16}
+.ag-setas{display:flex;align-items:center;justify-content:center;gap:14px;font-size:13px}
+.ag-seta{width:44px;height:44px;border:1px solid var(--line);background:none;color:inherit;font-size:20px;font-weight:300}
+.ag-seta:hover{border-color:var(--gold)}
+#agentes{padding-bottom:40px}
+@media(max-width:480px){.passo{padding:18px 16px}.ficha .acoes .btn{flex:1 1 45%}}
